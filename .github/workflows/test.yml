@@ -1,0 +1,17 @@
+name: Test notification
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send test notification
+        run: |
+          curl \
+            -H "Title: チケプラ監視テスト" \
+            -H "Priority: high" \
+            -d "GitHub Actionsからのテスト通知です！" \
+            https://ntfy.sh/dragons_0921_ticket_finalseries
